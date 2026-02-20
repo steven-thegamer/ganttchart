@@ -1,0 +1,141 @@
+{
+  "_version": "1.81.0",
+  "sap.app": {
+    "id": "main",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.20.1",
+      "toolsId": "e321c701-0b2f-467e-a979-ddd3ec1f12a1"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/odata/v4/MainService/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "odataVersion": "4.0"
+        }
+      }
+    },
+    "crossNavigation": {
+      "inbounds": {
+        "timeline-manage": {
+          "semanticObject": "timeline",
+          "action": "manage",
+          "title": "{{timeline-manage.flpTitle}}",
+          "signature": {
+            "parameters": {},
+            "additionalParameters": "allowed"
+          }
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.144.1",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "main.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "main.view",
+        "async": true,
+        "viewPath": "main.view"
+      },
+      "routes": [
+        {
+          "name": "Routemainview",
+          "pattern": ":?query:",
+          "target": [
+            "Targetmainview"
+          ]
+        },
+        {
+          "name": "Routeganttchart",
+          "pattern": "Projects{id}",
+          "target": [
+            "Ganttchart"
+          ]
+        }
+      ],
+      "targets": {
+        "Targetmainview": {
+          "id": "mainview",
+          "name": "mainview"
+        },
+        "Ganttchart": {
+          "id": "ganttchart",
+          "name": "ganttchart"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "main.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}

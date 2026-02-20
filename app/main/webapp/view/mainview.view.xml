@@ -1,0 +1,21 @@
+<mvc:View controllerName="main.controller.mainview"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+    <Table id="idProjectList"
+    items="{
+        path:'/Projects'
+    }">
+    <columns>
+        <Column><Text text="Project Name"/></Column>
+        <Column><Text text="Project Description"/></Column>
+    </columns>
+    <ColumnListItem type="Active" press="onProjectSelected">
+        <cells>
+            <Text text="{name}" />
+            <Text text="{description}" />
+        </cells>
+    </ColumnListItem>
+    </Table>
+    </Page>
+</mvc:View>
